@@ -53,10 +53,10 @@ Run the cartridge command again after edits. You can also drag the archive onto 
 
 ### Connect Codex (optional)
 
-With Node.js 24+ and Codex CLI, run this from any folder. The [standalone MCP release](https://github.com/cyscott/mdeck-sdk/releases/tag/mcp-v0.2.0) includes the manuals and templates. Start a new Codex session after registering the server.
+With Node.js 24+ and Codex CLI, run this from any folder. The [standalone MCP package](https://www.npmjs.com/package/@mdeck/mcp) includes the manuals and templates. Start a new Codex session after registering the server.
 
 ```sh
-codex mcp add mdeck -- npx -y https://github.com/cyscott/mdeck-sdk/releases/download/mcp-v0.2.0/mdeck-mcp-0.2.0.tgz
+codex mcp add mdeck -- npx -y @mdeck/mcp
 codex mcp list
 ```
 

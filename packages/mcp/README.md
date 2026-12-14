@@ -1,11 +1,11 @@
 # MDeck 01 MCP server
 
-Use **Node.js 24+** and npm. This GitHub release includes the local server, 19 tools, manuals, engine contracts, validator and five starter projects. The first launch downloads third-party dependencies. You can use it without an SDK checkout or MDeck account.
+Use **Node.js 24+** and npm. The [npm package](https://www.npmjs.com/package/@mdeck/mcp) includes the local server, 19 tools, manuals, engine contracts, validator and five starter projects. The first launch downloads third-party dependencies. You can use it without an SDK checkout or MDeck account.
 
 ## Connect to Codex
 
 ```sh
-codex mcp add mdeck -- npx -y https://github.com/cyscott/mdeck-sdk/releases/download/mcp-v0.2.0/mdeck-mcp-0.2.0.tgz
+codex mcp add mdeck -- npx -y @mdeck/mcp
 codex mcp list
 ```
 
@@ -16,7 +16,7 @@ Start a new Codex session. If you already registered a different server under `m
   "mcpServers": {
     "mdeck": {
       "command": "npx",
-      "args": ["-y", "https://github.com/cyscott/mdeck-sdk/releases/download/mcp-v0.2.0/mdeck-mcp-0.2.0.tgz"]
+      "args": ["-y", "@mdeck/mcp"]
     }
   }
 }

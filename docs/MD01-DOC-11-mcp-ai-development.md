@@ -9,7 +9,7 @@ summary: Connect a local coding assistant to the SDK contracts, inspect actual a
 
 ## 1. Option B — Connect the MDeck MCP Server & CLI
 
-**MD-01 · SDK 0.2.0.** `@mdeck/mcp` installs `mdeck-mcp`, a Model Context Protocol server that communicates over standard input and output. `@mdeck/cli` supplies `mdeck`. Both use `@mdeck/validator`. The assistant and server run outside the game sandbox. No Makebelieve installation is necessary. Assistants without tool support can use [Option A](https://mdeck.games/docs).
+The [MDeck MCP server on npm](https://www.npmjs.com/package/@mdeck/mcp) gives an assistant 19 tools, 16 technical manuals and five templates over standard input and output. Use Node.js 24+ and npm. The first launch downloads dependencies. You can build and play locally without a checkout or an MDeck account.
 
 ```text
  assistant -> MCP client -> mdeck-mcp -> installed SDK source and manuals
@@ -21,47 +21,46 @@ summary: Connect a local coding assistant to the SDK contracts, inspect actual a
 
 ## 2. Connect a client
 
-### Standalone GitHub release
+### Codex
 
-With Node.js 24+ and npm, register the server without a checkout.
-
-```sh
-codex mcp add mdeck -- npx -y https://github.com/cyscott/mdeck-sdk/releases/download/mcp-v0.2.0/mdeck-mcp-0.2.0.tgz
-```
-
-Start a new session. For other clients, use `npx` as the command and pass `-y` and the release URL as separate arguments. Games created by the standalone server include local library archives in `vendor/`. Run `npm install` and `npm run build` in the new project folder. Pass the absolute path of `game.mcart` as `path` to `mdeck_run_cartridge`, or as `mcart` to `mdeck_run_quality_check`. Headless QA requires Chromium (`npx -y playwright@1.66.0 install chromium`).
-
-### Local SDK checkout
-
-Use this method if you are developing the server. Choose one registration method per client.
-
-Use Node.js 24 or later. Install the [MIT SDK](https://github.com/cyscott/mdeck-sdk) workspace dependencies with `npm install` from `mdeck-sdk`, then `npm run build`. Confirm the CLI is working:
+Run the following in a terminal, then start a new Codex session.
 
 ```sh
-node packages/cli/bin/mdeck.mjs limits
+codex mcp add mdeck -- npx -y @mdeck/mcp
+codex mcp list
 ```
 
-Register a **stdio** server using `mdeck-mcp` when it is on the client's PATH. Alternatively, point the client directly at the SDK checkout. For clients that accept `mcpServers`, replace the example absolute path below. Do not paste a shell command into the `command` field.
+If you already registered the ZIP starter or another server as `mdeck`, check its path with `codex mcp get mdeck`. To switch, remove that registration with `codex mcp remove mdeck` before adding the npm server.
+
+### Other clients
+
+For clients that read `mcpServers`, merge this entry with your existing configuration and restart the client.
 
 ```json
 {
   "mcpServers": {
     "mdeck": {
-      "command": "node",
-      "args": ["/absolute/path/to/mdeck-sdk/packages/mcp/bin/mdeck-mcp.mjs"]
+      "command": "npx",
+      "args": ["-y", "@mdeck/mcp"]
     }
   }
 }
 ```
 
-For Codex CLI, from the SDK root in a POSIX shell:
+### First game
 
-```sh
-codex mcp add mdeck -- node "$PWD/packages/mcp/bin/mdeck-mcp.mjs"
-codex mcp list
+Ask your assistant to do the following.
+
+```text
+Use list_docs, then scaffold_game with template minimal-2d in a new folder.
+Keep vendor/ and run npm install and npm run build inside that folder.
+Pass the absolute path of game.mcart to validate_project as projectDir
+and to mdeck_run_cartridge as path. Keep the game local.
 ```
 
-Start a new assistant session. Expect `mdeck-mcp` version `0.2.0` at initialization. Call `tools/list` and `resources/list`. Example resources: `mdeck://contracts/hal`, `mdeck://docs/hardware`. Request the index by document ID `MD01-DOC-02`, not an empty slug. Do not enter natural language in the server's terminal; it expects JSON-RPC. Remove the Codex registration with `codex mcp remove mdeck`.
+Run `npm run dev` inside the game folder for a live preview. Rebuild with `npm run build` after edits. For optional headless QA, install Chromium with `npx -y playwright@1.66.0 install chromium` for MCP 0.2.0. Pass the archive as `mcart` to `mdeck_run_quality_check`.
+
+The command-line tools are available separately in the [public SDK](https://github.com/cyscott/mdeck-sdk). Follow the [CLI quickstart](https://mdeck.games/docs/packaging) to build from source. To develop the MCP server from that checkout, use `npm ci` and run `node packages/mcp/bin/mdeck-mcp.mjs` from the SDK root with a stdio client.
 
 ## 3. Tool register
 
@@ -82,11 +81,11 @@ Pass absolute paths on the **server's** filesystem. A chat upload is not a serve
 | `mdeck_stop_cartridge` | Optional `url` | Stop that devkit, or omit the URL to close all devkits for this session. |
 | `preflight_publish` | `projectDir` | Local release readiness check; no upload. |
 
-Valid template names: `minimal-2d`, `velocity-racer`, `horizon-flight`, `stage-3d`, `link-coop`. Use [CLI pack](https://mdeck.games/docs/packaging) to write the archive. A proposed tool call is not evidence of execution.
+Valid template names: `minimal-2d`, `velocity-racer`, `horizon-flight`, `stage-3d`, `link-coop`. Use the project build command above or [CLI pack](https://mdeck.games/docs/packaging) for a custom stage. A proposed tool call is not evidence of execution.
 
 ### Play the local build
 
-Call `mdeck_run_cartridge` with `{"path":"/absolute/path/out/my-game.mcart"}`. The browser opens automatically and watches for repacks by default, equivalent to `mdeck run ./out/my-game.mcart --watch`. Use `open: false` in headless sessions or `watch: false` for one build. Port `0` selects a free loopback port. Every successful launch and reload plays the forced 3.4-second MD-01 boot sequence. A rejection reports the validator's codes and fixes; it never runs the broken build.
+Call `mdeck_run_cartridge` with `{"path":"/absolute/path/my-game/game.mcart"}`. The browser opens automatically and watches for repacks by default, equivalent to `mdeck run ./out/my-game.mcart --watch`. Use `open: false` in headless sessions or `watch: false` for one build. Port `0` selects a free loopback port. Every successful launch and reload plays the forced 3.4-second MD-01 boot sequence. A rejection reports the validator's codes and fixes; it never runs the broken build.
 
 Keep the stdio session open while testing. Pass the exact returned URL to `mdeck_stop_cartridge`, for example `{"url":"http://127.0.0.1:54321"}`. Closing the client also closes its servers. This interactive devkit does not replace automated QA or publish anything.
 
@@ -109,7 +108,7 @@ Check `tools/list` for these tools and their input schemas on a publishing-enabl
 | `mdeck_auth_status` | Check which creator account is active before taking action (points MCP clients to `mdeck_login_url` when signed out). |
 | `mdeck_login_url` | Get the login URL; the creator signs in in their own browser. |
 | `mdeck_run_quality_check` | Request verification of the intended build and review the returned findings. |
-| `mdeck_publish_game` | Submit the approved game release. This is a write, not a dry run. |
+| `mdeck_publish_game` | Use `dryRun: true` to check metadata locally. Omit it only to submit an approved release. |
 | `mdeck_update_game_metadata` | Change the selected listing's metadata after showing the creator the proposed edits. |
 | `mdeck_list_my_games` | Find the account's games and confirm the target identity. |
 | `mdeck_get_game_analytics` | Read play and download analytics for the selected game. |

@@ -1,6 +1,6 @@
 # Build my MDECK 01 game — SDK 0.2.0
 
-Canonical prompt: https://raw.githubusercontent.com/cyscott/mdeck-sdk/main/docs/AGENT-STARTER-PROMPT.md
+Canonical prompt: https://mdeck.games/sdk/prompt.txt
 
 **Game brief:** [Paste my idea here, or use the default below.]
 
@@ -8,15 +8,14 @@ You are my game programmer and release engineer. Build a small, original, playab
 
 If my brief is empty, build **Beacon Loop**: steer a little ferry between five illuminated buoys in order within 45 seconds. Use arrows or the left stick to move, A for a limited dash. Signal the next buoy by shape as well as color. Show remaining time, gate count and best clear time. Offer an immediate retry on a fresh A press after a win or timeout. Draw the harbour with Canvas 2D primitives and supply original cover art as a local SVG. Start with a playable round, not a title screen.
 
-## Get the public SDK
-
-Use the current checkout if available. Otherwise, with Git, Node.js 24+ and npm, run `git clone https://github.com/cyscott/mdeck-sdk.git`, enter `mdeck-sdk` and run `npm ci`. Run all commands from that root. Use `npx mdeck` for the local CLI. Create the game directly under this root so it can use the workspace libraries. Do not install individual @mdeck packages from npm. Preview with `npx vite beacon-loop`. For the supplied templates, `npm run cartridge -- beacon-loop out/beacon-loop.mcart` builds, validates and packs the factory and cover in one step. Adapt these paths to the game name. If using this command, skip the separate stage and pack commands below and validate the resulting archive.
-
 ## Work in this order
 
 1. State the objective, input map, chosen renderer and win/retry conditions in four lines, then implement them. If a detail is unspecified, make a small reversible choice. Keep an existing project's identity, save compatibility and unrelated edits intact.
 2. If you can read files, inspect the installed SDK 0.2.0 types and the template first. Sources: https://github.com/cyscott/mdeck-sdk (MIT), https://mdeck.games/llms.txt and https://mdeck.games/docs. If offline, use the contracts below. Do not invent package methods or claim to have fetched anything you could not read.
-3. Use an empty project or an approved existing workspace. For Node.js 24+ with the SDK CLI available, start with `mdeck init beacon-loop --template minimal-2d`. For other engines use the matching template below. If you cannot run commands, output a complete file tree with each file in a named code block and exact local setup instructions. No ellipses, placeholder assets or missing glue code.
+3. Use a new folder or an approved existing project. Use Node.js 24+ and npm. Choose ONE setup below. Adapt beacon-loop and minimal-2d to the game and engine. If you cannot run commands, give a complete file tree, named code blocks and exact setup steps.
+   - With the npm MDeck MCP server connected, call `scaffold_game` with an absolute `targetDir` and the template. Inside that folder keep `vendor/`, run `npm install`, then `npm run dev` to preview. Build with `npm run build` to produce `game.mcart`. To connect in Codex, the user can run `codex mcp add mdeck -- npx -y @mdeck/mcp` and start a new session. MCP is optional.
+   - Without MCP, clone https://github.com/cyscott/mdeck-sdk.git if needed. From the SDK root run `npm ci`, `npx mdeck init beacon-loop --template minimal-2d`, then `npx vite beacon-loop` for a preview. Run `npm run cartridge -- beacon-loop out/beacon-loop.mcart` from that same root to build and pack. Use the workspace libraries. Do not install individual @mdeck engine packages from npm.
+   - For a standalone 2D starter, https://mdeck.games/mdeck-starter.zip includes a local preview and validator. Run `npm install`, `npm run pack` and `npm run play` inside the unzipped starter.
 4. Implement `game.ts` with `export function createGame(): MDeckGameInstance` and `export default createGame`. Keep all mutable state per instance. Import types from `@mdeck/hal` when installed. Use the SDK template's local preview or provide a separate trusted preview using `mountDevHarness(root, createGame, { cartridge: { id, title, saveSchema } })` from `@mdeck/hal`. The development harness is not the cartridge. Do not put host-only code in the game.
 5. Deliver a working preview, `cartridge.json`, actual local cover, source, build instructions and a clean staged release directory or a script that generates it. Bundle the game entry and dependencies as executable local JavaScript, keeping the factory export. Update the staged descriptor to the actual entry path. Never deliver a browser script that requires an in-browser TypeScript compiler. Leave build tools, credentials, previews and development servers outside the release.
 6. Validate, inspect, repair and pack as described below. Include a short player guide, test results, budget ledger and remaining checks. Do not upload, publish, accept terms or attest to rights on my behalf.
@@ -215,19 +214,13 @@ For this example compile `game.ts` to `stage/game.js`, copy the cover and write 
 
 ## Verification and delivery
 
-From the parent of the prepared `stage` folder, run with `@mdeck/cli` or the SDK checkout's `node packages/cli/bin/mdeck.mjs` in place of `mdeck`:
+Build with the command for the chosen setup above. Bundle imports and include any extra assets in the staging step. Never pack the entire development folder. Fix actual errors and rebuild after every change.
 
-```sh
-mdeck validate ./stage --json
-mdeck inspect ./stage
-mdeck pack ./stage --out ./out/beacon-loop.mcart
-mdeck validate ./out/beacon-loop.mcart
-mdeck publish-check ./out/beacon-loop.mcart
-```
+- npm MCP: read `read_contract` with `name: "hal"`. Pass the absolute game.mcart path as `projectDir` to `inspect_assets`, `validate_project` and `preflight_publish`. Launch with `mdeck_run_cartridge` using `path` and return the loopback URL. Keep the server running for the user. Stop with `mdeck_stop_cartridge` using the returned `url` when finished.
+- SDK checkout: from the SDK root run `npx mdeck inspect out/beacon-loop.mcart`, `npx mdeck validate out/beacon-loop.mcart`, `npx mdeck publish-check out/beacon-loop.mcart` and `npx mdeck run out/beacon-loop.mcart --watch`. Adapt filenames to the title.
+- Starter ZIP: use `npm run validate` and `npm run play` on the freshly packed game.mcart.
 
-Adapt filenames to my title. Fix actual errors, not validator settings. With `@mdeck/mcp` available, call `read_contract` with `name: "hal"`, then `inspect_assets` and `validate_project` with the absolute `projectDir`. A `check_budget` estimate is not a pass. Manual checks: boot twice, play to win and loss, retry, test touch and pad, resize CRT/HD, pause while moving, mute through restart, reload saves, reject an oversized save, eject during load and check for stale voices or objects. See https://mdeck.games/docs/trc.
-
-Play the exact archive locally with `mdeck run ./out/my-game.mcart --watch` (adapt the filename) or `npm run play` in the starter ZIP. With SDK MCP, use `mdeck_run_cartridge` with the absolute `path` and return the loopback URL. Verify the forced 3.4-second MD-01 boot sequence on launch and every reboot or watched repack. Stop with Ctrl+C or `mdeck_stop_cartridge` using the returned `url` when testing is complete.
+Test the exact archive. Verify the 3.4-second boot on launch and reboot. Play to win and loss, retry, test touch and pad, resize CRT/HD, pause while moving, mute through restart, reload saves, reject an oversized save, eject during load and check for stale voices or objects. See https://mdeck.games/docs/trc.
 
 Tell me how to drag the finished `.mcart` onto the 3D MDeck 01 console at https://mdeck.games/play for a local test. For public distribution, direct me to https://mdeck.games/login and https://mdeck.games/studio for the Game Box, shell preset, release version and MDeck Seal of Quality review. Do not submit anything.
 

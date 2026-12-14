@@ -69,7 +69,20 @@ Use exactly `maxPlayers` (integer 2–8 including self) and `mode` (`coop`, `ver
 
 ## 3. Build commands
 
-Use Node.js 24 or newer and `@mdeck/cli`. Run `mdeck init harbour-run --template minimal-2d` in a workspace with an empty or absent target to create a project, then build and stage the files above. Run the following from the parent of the prepared `stage` directory:
+Use Node.js 24+ and npm. For projects created by the [npm MCP server](https://mdeck.games/docs/mcp), keep the supplied vendor folder and run `npm install` followed by `npm run build` inside the project. This writes `game.mcart`.
+
+For the CLI, clone the [public SDK](https://github.com/cyscott/mdeck-sdk) and run the following in a terminal.
+
+```sh
+git clone https://github.com/cyscott/mdeck-sdk.git
+cd mdeck-sdk
+npm ci
+npx mdeck init harbour-run --template minimal-2d
+npm run cartridge -- harbour-run out/harbour-run.mcart
+npx mdeck validate out/harbour-run.mcart
+```
+
+The remaining examples use `mdeck` as shorthand for `npx mdeck` from the installed SDK root. For a custom stage, run the following from its parent directory. Skip optimization if you have no raw assets.
 
 ```sh
 mdeck limits

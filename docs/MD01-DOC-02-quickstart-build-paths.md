@@ -15,7 +15,7 @@ All three paths use the same [MIT SDK](https://github.com/cyscott/mdeck-sdk), ga
 
 | Path | Start here | First result |
 | --- | --- | --- |
-| A — Paste a Prompt into Any AI | [Copy the starter prompt](https://raw.githubusercontent.com/cyscott/mdeck-sdk/main/docs/AGENT-STARTER-PROMPT.md) | Source files for a playable round |
+| A — Paste a Prompt into Any AI | [Copy the starter prompt](https://mdeck.games/sdk/prompt.txt) | Source files for a playable round |
 | B — Connect the MDeck MCP Server & CLI | [Set up local tools](https://mdeck.games/docs/mcp) | An assistant that can read source contracts and validate real files |
 | C — Install Makebelieve | [Open the optional studio guide](https://mdeck.games/docs/makebelieve) | A visual scene and art export for the same cartridge |
 
@@ -30,7 +30,7 @@ All three paths use the same [MIT SDK](https://github.com/cyscott/mdeck-sdk), ga
 
 ### Option A — Paste a Prompt into Any AI
 
-Paste [AGENT-STARTER-PROMPT.md](https://raw.githubusercontent.com/cyscott/mdeck-sdk/main/docs/AGENT-STARTER-PROMPT.md) into ChatGPT, Claude, Codex, Antigravity, Cursor or Freehand. Replace the first line of the brief with your idea. An agent with web access can start at [llms.txt](https://mdeck.games/llms.txt). The full prompt includes the TypeScript contract for assistants without browsing. No Makebelieve, MCP or proprietary IDE is needed.
+Paste [AGENT-STARTER-PROMPT.md](https://mdeck.games/sdk/prompt.txt) into ChatGPT, Claude, Codex, Antigravity, Cursor or Freehand. Replace the first line of the brief with your idea. An agent with web access can start at [llms.txt](https://mdeck.games/llms.txt). The full prompt includes the TypeScript contract for assistants without browsing. No Makebelieve, MCP or proprietary IDE is needed.
 
 ```text
 Make a 45-second ferry run. Visit five numbered buoys in order.
@@ -42,7 +42,19 @@ With a chat-only assistant, save each returned file under its specified name. As
 
 ### Option B — Connect the MDeck MCP Server & CLI
 
-Register `@mdeck/mcp` (`mdeck-mcp`) in your coding assistant. Use `@mdeck/cli` (`mdeck init`, `mdeck validate`, `mdeck inspect`, `mdeck pack`) from the same SDK. Have the agent read the `hal` contract before coding and call `validate_project` on the real staging directory. See [MCP setup](https://mdeck.games/docs/mcp).
+With Node.js 24+ and npm, run this in a terminal for Codex. See [MCP setup](https://mdeck.games/docs/mcp) for JSON clients.
+
+```sh
+codex mcp add mdeck -- npx -y @mdeck/mcp
+```
+
+Start a new session and try this request. The [npm server](https://www.npmjs.com/package/@mdeck/mcp) includes five templates and 19 tools. Local play requires no account.
+
+```text
+Use scaffold_game to create a minimal-2d game in a new my-game folder.
+Run npm install and npm run build inside it. Validate game.mcart with
+validate_project and launch it with mdeck_run_cartridge. Keep it local.
+```
 
 ### Option C — Install Makebelieve
 
@@ -56,12 +68,12 @@ Write Canvas 2D, WebGL 2, Three.js or Pixi code directly, or compile Rust/C++ to
 
 Use Node.js 24 or newer, npm and a browser. For a standalone workbench, unzip the [offline starter](https://mdeck.games/mdeck-starter.zip), run `npm install` once and `npm run dev`. It includes prebuilt engines and a separate version of Orbit Tag where you chase a moving signal. `npm run pack` builds `game.mcart` for drag-and-drop into the [3D console](https://mdeck.games/play).
 
-For the source templates, `npm install` also builds the SDK workspace. Run `npm run build` again after editing the libraries:
+For the separate CLI workflow, `npm ci` builds the public SDK workspace. Run `npm run build` again after editing the libraries:
 
 ```sh
 git clone https://github.com/cyscott/mdeck-sdk.git
 cd mdeck-sdk
-npm install
+npm ci
 npm run dev -w templates/minimal-2d
 ```
 
@@ -88,7 +100,7 @@ Call this from `update`, not `render`. Full steering without boost advances 180 
 
 ### Try two players on one machine
 
-Choose `mdeck init my-team --template link-coop` for a new project. To try the installed **Signal Garden** sample directly, run from the SDK root:
+Choose `npx mdeck init my-team --template link-coop` for a new project. To try the installed **Signal Garden** sample directly, run from the SDK root:
 
 ```sh
 npm run build -w templates/link-coop
@@ -99,26 +111,17 @@ Light the six flowers solo. Then create a room in the devkit, open Copy Invite i
 
 ## 3. Produce a first test cartridge
 
-The minimal sample has only type imports and draws procedurally. For this sample alone, Node's built-in TypeScript stripper can produce a JavaScript factory module. Run from the SDK root in a POSIX shell, with a fresh `stage` directory. This is not a bundler for runtime dependencies or the 3D templates.
+If you used the npm MCP server, run `npm run build` in the game directory after editing. Keep the bundled library archives in `vendor/`. The output is `game.mcart`.
+
+For a game created in the public SDK checkout, run these commands at the SDK root after creating `my-game` above.
 
 ```sh
-node --input-type=module <<'JS'
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
-import { stripTypeScriptTypes } from 'node:module'
-const meta = JSON.parse(readFileSync('my-game/cartridge.json', 'utf8'))
-const code = stripTypeScriptTypes(readFileSync('my-game/game.ts', 'utf8'))
-mkdirSync('stage')
-writeFileSync('stage/game.js', code)
-copyFileSync('my-game/cover.svg', 'stage/cover.svg')
-writeFileSync('stage/cartridge.json', JSON.stringify({ ...meta, entry: 'game.js' }))
-JS
-node packages/cli/bin/mdeck.mjs validate ./stage
-node packages/cli/bin/mdeck.mjs inspect ./stage
-node packages/cli/bin/mdeck.mjs pack ./stage --out ./out/my-game.mcart
-node packages/cli/bin/mdeck.mjs validate ./out/my-game.mcart
+npm run cartridge -- my-game out/my-game.mcart
+npx mdeck validate out/my-game.mcart
+npx mdeck run out/my-game.mcart --watch
 ```
 
-Expect a passing static report, per-file byte counts and an archive SHA-256. The preview's `index.html` is a development harness, not part of this factory-module test. Rebuild a clean stage after every change. For games importing runtime libraries, bundle those libraries with the entry instead. See [cartridge layout and CLI](https://mdeck.games/docs/packaging).
+The build bundles the game factory, imports and cover. For separate assets, extend the staging step in the [packaging guide](https://mdeck.games/docs/packaging). Drag your archive onto the [web console](https://mdeck.games/play) for a local test.
 
 ## 4. Release gate
 

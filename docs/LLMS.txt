@@ -17,17 +17,18 @@ Export `createGame()` returning `{ mount(canvas, hud, host), update(dt, input), 
 
 - Optional `link-coop`: `multiplayer: { maxPlayers: 4, mode: "coop" }`. Boot solo for offline QA. Only `host.net` after consent; validate peer data, smooth 15 Hz poses with `interpolatePose`, unsubscribe on disposal. Test two tabs on one `mdeck run` relay.
 
-## 3. Fast MCP + CLI Build Loop
+## 3. Build and play locally
 
-1. **Prep raw AI art/3D first (zero tokens, 100% local):** `optimize_assets` / `mdeck optimize ./assets-raw --out ./stage/assets` (shrinks Meshy/Nano Banana GLBs & textures to `<=512 px` and MD-01 triangle budgets).
-2. **Inspect & validate real files:** `inspect_assets` + `validate_project` (`mdeck inspect ./stage && mdeck validate ./stage`). Never rely on `check_budget` alone.
-3. **Pack & playtest with forced 3.4s BIOS boot:** `mdeck pack ./stage --out ./out/game.mcart` then `mdeck_run_cartridge` (`mdeck run ./out/game.mcart --watch`); stop with `mdeck_stop_cartridge`.
-4. **QA & publish (only with creator approval):** `preflight_publish` → `mdeck_run_quality_check` → check `mdeck_auth_status` (if signed out, call `mdeck_login_url` or `mdeck login`) → `mdeck_publish_game`.
+Node.js 24+ and npm. Codex: `codex mcp add mdeck -- npx -y @mdeck/mcp` then start a new session.
+1. npm MCP: `scaffold_game` in a new folder. Keep vendor/. Run `npm install`, `npm run dev` (preview), `npm run build` (game.mcart). Use `optimize_assets` before bundling large textures or GLBs.
+2. Use the absolute game.mcart path as projectDir for `inspect_assets`, `validate_project`, `preflight_publish`; as path for `mdeck_run_cartridge`; as mcart for `mdeck_run_quality_check`. Stop with `mdeck_stop_cartridge`.
+3. CLI alternative: clone https://github.com/cyscott/mdeck-sdk.git and run `npm ci` at the root. Use `npx mdeck init my-game`, `npm run cartridge -- my-game out/my-game.mcart`, `npx mdeck run out/my-game.mcart --watch`.
+4. Only with creator approval: `mdeck_auth_status` → `mdeck_login_url` if needed → `mdeck_publish_game`.
 
 ## 4. On-Demand Manuals (`read_doc` by slug or `docId`)
 
-- `MD01-DOC-02` (`""`) Quickstart & 3 Build Paths · `MD01-DOC-01` (`hardware`) Silicon & Fault Codes · `MD01-TRC-01` (`trc`) 24-Point TRC
+- `MD01-DOC-02` (by ID) Quickstart & 3 Build Paths · `MD01-DOC-01` (`hardware`) Silicon & Fault Codes · `MD01-TRC-01` (`trc`) 24-Point TRC
 - `MD01-DOC-03` (`hal`) HAL · `MD01-DOC-04` (`graphics`) Graphics/CRT · `MD01-DOC-05` (`engines`) Velocity/Horizon/Stage
 - `MD01-DOC-06` (`input`) MD-PAD 01 · `MD01-DOC-07` (`audio`) SPU Audio · `MD01-DOC-08` (`mcard`) Saves · `MD01-DOC-09` (`multiplayer`) MD-Link · `MD01-DOC-15` (`craft`) Game-Feel & Visual Craft
 - `MD01-DOC-10` (`packaging`) CLI & `.mcart` · `MD01-DOC-14` (`assets`) GLB/Texture Optimizer · `MD01-DOC-11` (`mcp`) MCP Server · `MD01-DOC-13` (`makebelieve`) Studio · `MD01-DOC-12` (`publishing`) Publishing & Safety
-- Copy-paste prompt: https://raw.githubusercontent.com/cyscott/mdeck-sdk/main/docs/AGENT-STARTER-PROMPT.md · Starter ZIP: https://mdeck.games/mdeck-starter.zip · Console: https://mdeck.games/play
+- Copy-paste prompt: https://mdeck.games/sdk/prompt.txt · Starter ZIP: https://mdeck.games/mdeck-starter.zip · Console: https://mdeck.games/play
