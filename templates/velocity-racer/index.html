@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunset Circuit · MDeck 01</title>
+  <style>body { background: #060819; margin: 0 }</style>
+</head>
+<body>
+  <main id="kit"></main>
+  <script type="module">
+    import { mountDevHarness } from '@mdeck/hal'
+    import createGame from './game.ts'
+    import meta from './cartridge.json'
+    const kit = mountDevHarness(document.querySelector('#kit'), createGame, {
+      cartridge: { id: meta.gameId, title: meta.title, saveSchema: meta.saveSchema, multiplayer: meta.multiplayer }
+    })
+    if (import.meta.hot) import.meta.hot.dispose(() => kit.dispose())
+  </script>
+</body>
+</html>

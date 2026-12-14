@@ -1,0 +1,33 @@
+# MDECK 01 (MD-01) — Compact Agent Cheat Sheet
+
+> SDK 0.2.0 · https://mdeck.games · MIT · Self-contained `.mcart` games for one 4:3 console. Start here, then read deeper manuals on demand with `read_doc`.
+
+## 1. Silicon & TRC Hard Limits (Reject on Violation)
+
+- **Display / Timing:** 640 × 480 logical 4:3 CRT (or HD scale), 60 fps target / 30 fps floor, clamp `0 <= dt <= 0.05`.
+- **Budgets:** `E-01` 32 MiB `.mcart` · `E-02` 128 MiB resident RAM (files + mipmapped RGBA8) · `E-03` 256 files · `E-04` 1024 px max texture edge (prefer 512 px) · `E-05` 256 KiB MCard save · `E-06` 16 MiB single file · `E-14` 150,000 static GLB tris (100,000 warn/target).
+- **Sandbox:** `E-07` zero external network (`connect-src 'none'`) · `E-08` no `eval`, `new Function`, or host DOM escapes.
+
+## 2. Runtime Contract (`@mdeck/hal`)
+
+Export `createGame()` returning `{ mount(canvas, hud, host), update(dt, input), render(), resize(w, h), setCRTFilter(c), setPaused(p), setMuted(m), dispose() }`.
+- Host owns `requestAnimationFrame`, canvas, HUD, nullable `host.audioContext` and `host.save`.
+- Never open a second RAF loop or close `host.audioContext`; free every GPU/audio/DOM resource in `dispose()`.
+- Read ground-truth TS types before coding: `read_contract` with `hal`, `limits`, `input`, `mcard`, `net`, `audio`, `stage`, `velocity`, `horizon`, `manifest`, or `starter`.
+
+- Optional `link-coop`: `multiplayer: { maxPlayers: 4, mode: "coop" }`. Boot solo for offline QA. Only `host.net` after consent; validate peer data, smooth 15 Hz poses with `interpolatePose`, unsubscribe on disposal. Test two tabs on one `mdeck run` relay.
+
+## 3. Fast MCP + CLI Build Loop
+
+1. **Prep raw AI art/3D first (zero tokens, 100% local):** `optimize_assets` / `mdeck optimize ./assets-raw --out ./stage/assets` (shrinks Meshy/Nano Banana GLBs & textures to `<=512 px` and MD-01 triangle budgets).
+2. **Inspect & validate real files:** `inspect_assets` + `validate_project` (`mdeck inspect ./stage && mdeck validate ./stage`). Never rely on `check_budget` alone.
+3. **Pack & playtest with forced 3.4s BIOS boot:** `mdeck pack ./stage --out ./out/game.mcart` then `mdeck_run_cartridge` (`mdeck run ./out/game.mcart --watch`); stop with `mdeck_stop_cartridge`.
+4. **QA & publish (only with creator approval):** `preflight_publish` → `mdeck_run_quality_check` → check `mdeck_auth_status` (if signed out, call `mdeck_login_url` or `mdeck login`) → `mdeck_publish_game`.
+
+## 4. On-Demand Manuals (`read_doc` by slug or `docId`)
+
+- `MD01-DOC-02` (`""`) Quickstart & 3 Build Paths · `MD01-DOC-01` (`hardware`) Silicon & Fault Codes · `MD01-TRC-01` (`trc`) 24-Point TRC
+- `MD01-DOC-03` (`hal`) HAL · `MD01-DOC-04` (`graphics`) Graphics/CRT · `MD01-DOC-05` (`engines`) Velocity/Horizon/Stage
+- `MD01-DOC-06` (`input`) MD-PAD 01 · `MD01-DOC-07` (`audio`) SPU Audio · `MD01-DOC-08` (`mcard`) Saves · `MD01-DOC-09` (`multiplayer`) MD-Link · `MD01-DOC-15` (`craft`) Game-Feel & Visual Craft
+- `MD01-DOC-10` (`packaging`) CLI & `.mcart` · `MD01-DOC-14` (`assets`) GLB/Texture Optimizer · `MD01-DOC-11` (`mcp`) MCP Server · `MD01-DOC-13` (`makebelieve`) Studio · `MD01-DOC-12` (`publishing`) Publishing & Safety
+- Copy-paste prompt: https://raw.githubusercontent.com/cyscott/mdeck-sdk/main/docs/AGENT-STARTER-PROMPT.md · Starter ZIP: https://mdeck.games/mdeck-starter.zip · Console: https://mdeck.games/play

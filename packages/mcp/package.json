@@ -1,0 +1,14 @@
+{
+  "name": "@mdeck/mcp",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://mdeck.games",
+  "repository": { "type": "git", "url": "https://github.com/cyscott/mdeck-sdk.git", "directory": "packages/mcp" },
+  "publishConfig": { "access": "public" },
+  "bin": { "mdeck-mcp": "./bin/mdeck-mcp.mjs" },
+  "files": ["bin", "tools.mjs"],
+  "engines": { "node": ">=24" },
+  "dependencies": { "@mdeck/cli": "0.2.0", "@mdeck/validator": "0.2.0" },
+  "scripts": { "test": "node --test test/*.test.ts" }
+}

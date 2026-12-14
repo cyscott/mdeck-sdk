@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "gameId": "stage-3d",
+  "releaseId": "stage-3d-001",
+  "version": "0.1.0",
+  "title": "Night Relay",
+  "creator": "MDeck Lab",
+  "engine": "stage",
+  "sdk": {
+    "min": "0.2.0",
+    "maxExclusive": "0.3.0"
+  },
+  "entry": "game.ts",
+  "assets": [],
+  "controls": [
+    "move",
+    "action"
+  ],
+  "artwork": "cover.svg",
+  "shell": "atomic-violet",
+  "saveSchema": 1,
+  "$comment": "Choose a stable gameId and a new releaseId for each version. See https://mdeck.games/docs/packaging"
+}

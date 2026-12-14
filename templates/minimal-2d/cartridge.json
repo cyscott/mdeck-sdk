@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "gameId": "minimal-2d",
+  "releaseId": "minimal-2d-001",
+  "version": "0.1.0",
+  "title": "Orbit Tag",
+  "creator": "MDeck Lab",
+  "engine": "hal",
+  "sdk": {
+    "min": "0.2.0",
+    "maxExclusive": "0.3.0"
+  },
+  "entry": "game.ts",
+  "assets": [],
+  "controls": [
+    "move",
+    "boost"
+  ],
+  "artwork": "cover.svg",
+  "shell": "sunset-orange",
+  "saveSchema": 1,
+  "$comment": "Choose a stable gameId and a new releaseId for each version. See https://mdeck.games/docs/packaging"
+}

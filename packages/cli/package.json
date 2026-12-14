@@ -1,0 +1,50 @@
+{
+  "name": "@mdeck/cli",
+  "version": "0.2.0",
+  "type": "module",
+  "imports": {
+    "#validator": "@mdeck/validator",
+    "#validator/node": "@mdeck/validator/node"
+  },
+  "license": "MIT",
+  "homepage": "https://mdeck.games",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cyscott/mdeck-sdk.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "mdeck": "./bin/mdeck.mjs"
+  },
+  "files": [
+    "bin",
+    "cloud.mjs",
+    "optimize.mjs",
+    "run.mjs",
+    "roomsRelay.mjs",
+    "linkBrowser.mjs",
+    "scaffold.mjs",
+    "dist/templates/link-coop"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@mdeck/validator": "0.2.0",
+    "meshoptimizer": "^1.1.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/stage-link-template.mjs",
+    "test": "node --test test/*.test.ts"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@mdeck/template-velocity-racer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@mdeck/hal": "0.2.0",
+    "@mdeck/stage": "0.2.0",
+    "three": "^0.187.0",
+    "@mdeck/velocity": "0.2.0",
+    "@mdeck/audio": "0.2.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5",
+    "typescript": "^5.9.3",
+    "@types/three": "^0.187.0"
+  },
+  "homepage": "https://mdeck.games/docs",
+  "engines": {
+    "node": ">=24"
+  }
+}

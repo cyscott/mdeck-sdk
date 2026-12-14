@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.mcart
+*.tgz
+.env
+.env.*
+*.log
+.DS_Store
+qa-output/
+out/
+templates/*/stage/

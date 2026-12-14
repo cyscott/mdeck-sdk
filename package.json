@@ -1,0 +1,31 @@
+{
+  "name": "mdeck-sdk",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "templates/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build-packages.mjs",
+    "prepare": "npm run build",
+    "release:check": "node scripts/release-check.mjs",
+    "test": "node --test packages/*/test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.base.json",
+    "check": "npm run typecheck && npm test",
+    "dev": "npm run dev -w templates/minimal-2d",
+    "cartridge": "node scripts/cartridge.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5"
+  }
+}

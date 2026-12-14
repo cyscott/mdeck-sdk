@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "gameId": "link-coop",
+  "releaseId": "link-coop-001",
+  "version": "0.1.0",
+  "title": "Signal Garden",
+  "creator": "MDeck Lab",
+  "engine": "hal",
+  "sdk": { "min": "0.2.0", "maxExclusive": "0.3.0" },
+  "entry": "game.ts",
+  "assets": [],
+  "controls": ["Arrows or stick: move", "A: dash"],
+  "artwork": "cover.svg",
+  "shell": "sunset-orange",
+  "saveSchema": 1,
+  "multiplayer": { "maxPlayers": 4, "mode": "coop" }
+}

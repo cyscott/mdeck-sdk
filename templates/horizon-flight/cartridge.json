@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "gameId": "horizon-flight",
+  "releaseId": "horizon-flight-001",
+  "version": "0.1.0",
+  "title": "Ring Rush",
+  "creator": "MDeck Lab",
+  "engine": "horizon",
+  "sdk": {
+    "min": "0.2.0",
+    "maxExclusive": "0.3.0"
+  },
+  "entry": "game.ts",
+  "assets": [],
+  "controls": [
+    "pitch",
+    "roll",
+    "boost",
+    "camera"
+  ],
+  "artwork": "cover.svg",
+  "shell": "crystal-cyan",
+  "saveSchema": 1,
+  "$comment": "Choose a stable gameId and a new releaseId for each version. See https://mdeck.games/docs/packaging"
+}

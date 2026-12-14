@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <rect width="320" height="320" fill="#101737"/>
+  <g fill="#ffc64d" transform="translate(160 132)">
+    <ellipse cy="-62" rx="23" ry="45"/>
+    <ellipse cy="-62" rx="23" ry="45" transform="rotate(72)"/>
+    <ellipse cy="-62" rx="23" ry="45" transform="rotate(144)"/>
+    <ellipse cy="-62" rx="23" ry="45" transform="rotate(216)"/>
+    <ellipse cy="-62" rx="23" ry="45" transform="rotate(288)"/>
+    <circle r="25" fill="#66ffe6"/>
+  </g>
+  <text x="160" y="279" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="30" fill="#fff">SIGNAL GARDEN</text>
+</svg>

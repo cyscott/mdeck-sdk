@@ -1,0 +1,41 @@
+{
+  "name": "@mdeck/stage",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "prepack": "node ../../scripts/build-packages.mjs stage"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "description": "Three.js scenes, PBR lighting, model loading and dialogue for MDeck 01",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyscott/mdeck-sdk.git",
+    "directory": "packages/stage"
+  },
+  "homepage": "https://mdeck.games",
+  "publishConfig": {
+    "access": "public"
+  }
+}

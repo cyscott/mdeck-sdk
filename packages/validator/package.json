@@ -1,0 +1,39 @@
+{
+  "name": "@mdeck/validator",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "prepack": "node ../../scripts/build-packages.mjs validator"
+  },
+  "description": "MDeck 01 cartridge validation, inspection and .mcart packing",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyscott/mdeck-sdk.git",
+    "directory": "packages/validator"
+  },
+  "homepage": "https://mdeck.games",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ]
+}
