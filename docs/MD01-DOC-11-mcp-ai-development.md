@@ -21,6 +21,20 @@ summary: Connect a local coding assistant to the SDK contracts, inspect actual a
 
 ## 2. Connect a client
 
+### Standalone GitHub release
+
+With Node.js 24+ and npm, register the server without a checkout.
+
+```sh
+codex mcp add mdeck -- npx -y https://github.com/cyscott/mdeck-sdk/releases/download/mcp-v0.2.0/mdeck-mcp-0.2.0.tgz
+```
+
+Start a new session. For other clients, use `npx` as the command and pass `-y` and the release URL as separate arguments. Games created by the standalone server include local library archives in `vendor/`. Run `npm install` and `npm run build` in the new project folder. Pass the absolute path of `game.mcart` as `path` to `mdeck_run_cartridge`, or as `mcart` to `mdeck_run_quality_check`. Headless QA requires Chromium (`npx -y playwright@1.66.0 install chromium`).
+
+### Local SDK checkout
+
+Use this method if you are developing the server. Choose one registration method per client.
+
 Use Node.js 24 or later. Install the [MIT SDK](https://github.com/cyscott/mdeck-sdk) workspace dependencies with `npm install` from `mdeck-sdk`, then `npm run build`. Confirm the CLI is working:
 
 ```sh

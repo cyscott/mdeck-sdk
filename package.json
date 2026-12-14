@@ -19,7 +19,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.base.json",
     "check": "npm run typecheck && npm test",
     "dev": "npm run dev -w templates/minimal-2d",
-    "cartridge": "node scripts/cartridge.mjs"
+    "cartridge": "node scripts/cartridge.mjs",
+    "pack:mcp": "node scripts/pack-mcp.mjs",
+    "test:mcp-package": "node scripts/test-mcp-package.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

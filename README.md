@@ -53,12 +53,14 @@ Run the cartridge command again after edits. You can also drag the archive onto 
 
 ### Connect Codex (optional)
 
-Run this from the SDK root in a Mac or Linux terminal, then start a new Codex session. Keep the checkout in place so the server path stays valid.
+With Node.js 24+ and Codex CLI, run this from any folder. The [standalone MCP release](https://github.com/cyscott/mdeck-sdk/releases/tag/mcp-v0.2.0) includes the manuals and templates. Start a new Codex session after registering the server.
 
 ```sh
-codex mcp add mdeck -- node "$PWD/packages/mcp/bin/mdeck-mcp.mjs"
+codex mcp add mdeck -- npx -y https://github.com/cyscott/mdeck-sdk/releases/download/mcp-v0.2.0/mdeck-mcp-0.2.0.tgz
 codex mcp list
 ```
+
+Ask Codex to use `scaffold_game` in a new folder, run `npm install` and `npm run build` inside that folder, and play `game.mcart` with `mdeck_run_cartridge`. See the [standalone guide](./packages/mcp/README.md) for setup details. The [source checkout instructions](./docs/MD01-DOC-11-mcp-ai-development.md) are useful for editing the server itself.
 
 You can also paste the [starter prompt](https://raw.githubusercontent.com/cyscott/mdeck-sdk/main/docs/AGENT-STARTER-PROMPT.md) into a coding assistant and add your game idea. See [MCP setup](./docs/MD01-DOC-11-mcp-ai-development.md) for other clients.
 
