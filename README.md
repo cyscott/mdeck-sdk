@@ -31,7 +31,7 @@ Open the local URL Vite prints. **Orbit Tag** starts immediately. Collect ten st
 
 - **Option A — Paste a prompt into any AI.** Start with the [agent prompt](./docs/AGENT-STARTER-PROMPT.md) and [machine-readable guide](./docs/LLMS.txt). Supply an original game idea, the starter you want, and a measurable first objective. Run the result locally.
 - **Option B — Connect MCP and the CLI.** Follow the [MCP guide](./docs/MD01-DOC-11-mcp-ai-development.md) to expose the local manuals and tools to an editor. For a terminal-only workflow, use the same CLI directly. No AI integration is required.
-- **Option C — Install Makebelieve.** Follow the [Makebelieve workflow](./docs/MD01-DOC-13-makebelieve-workflow.md), then check the exported cartridge against the same hardware limits and release checklist.
+- **Option C — Bring your own engine.** Write an adapter against the [Core HAL](./docs/MD01-DOC-03-core-hal-reference.md), then check the cartridge against the same hardware limits and release checklist.
 
 ### Build your own game
 

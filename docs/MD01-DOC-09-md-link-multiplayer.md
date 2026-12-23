@@ -14,7 +14,7 @@ summary: Add optional room play through host.net, smooth remote motion and test 
 ```text
  .mcart (opaque origin)         trusted console              room
  +--------------------+        +----------------------+     +------------+
- | game -> host.net   | net:tx | validate, pace, send | --> | SceneDepot |
+ | game -> host.net   | net:tx | validate, pace, send | --> | Relay      |
  | peers + roomState  | net:rx | project snapshots    | <-- | Rooms v1   |
  +--------------------+        +----------------------+     +------------+
        no sockets       private MessageChannel   ^           or loopback
@@ -168,7 +168,7 @@ For a faster trusted preview, `mountDevHarness` takes `cartridge: { id, title, s
 ### Optional remote test
 
 ```sh
-mdeck run garden.mcart --net wss://api.scenedepot.com
+mdeck run garden.mcart --net wss://rooms.makebelieve.land
 ```
 
 This explicitly selects a remote service in trusted devkit chrome. It needs internet access and still requires Create or Join. Each tester runs the identical archive and enters the same code. Remote dev tests use the sideload digest namespace, never the published game namespace. Do not put this address in game code. The [MCP runner](https://mdeck.games/docs/mcp) offers loopback only.

@@ -2,14 +2,14 @@
 docId: MD01-DOC-12
 slug: publishing
 section: Open Publishing & Trust
-order: 16
+order: 15
 title: Publishing, Sandboxing, Flagging & DMCA
 summary: Prepare an open submission, understand release isolation and review holds, and follow the copyright notice and counter-notice procedure.
 ---
 
 ## 1. Admission to the catalogue
 
-**MD-01 · SDK 0.2.0 · [mdeck.games](https://mdeck.games).** Publication is open by default. Any authoring tool is eligible. No proprietary studio, Makebelieve installation or studio tax is required. Eligibility does not waive automated [TRC](https://mdeck.games/docs/trc) checks, account limits, rights or content policy. This volume describes the `@mdeck/publish` policy and service contract. A local pack is not an upload or proof of acceptance. Verify the live submission and designated-agent channels before sending personal information.
+**MD-01 · SDK 0.2.0 · [mdeck.games](https://mdeck.games).** Publication is open by default. Any authoring tool is eligible. No proprietary studio or studio tax is required. Eligibility does not waive automated [TRC](https://mdeck.games/docs/trc) checks, account limits, rights or content policy. This volume describes the `@mdeck/publish` policy and service contract. A local pack is not an upload or proof of acceptance. Verify the live submission and designated-agent channels before sending personal information.
 
 ```text
  .mcart -> validate bytes + TRC -> identity / quota / rating / rights
@@ -42,7 +42,7 @@ Rate limits count releases, not local builds. An exhausted quota is not a hardwa
 4. Submit the exact archive after reviewing rating, licenses and attestations. For an update, select the same game, increment the version and use a unique release ID. Change `saveSchema` only when the save format requires it. Keep the old archive and digest for comparison.
 5. Check release history and verification status in Studio. Review download and play analytics separately: a download is not proof of a completed play session. Do not add tracking calls to the game.
 
-The [CLI](https://mdeck.games/docs/packaging), [MCP tools](https://mdeck.games/docs/mcp) and [Makebelieve Studio](https://mdeck.games/docs/makebelieve) are alternative submission paths, not exceptions to review.
+The [CLI](https://mdeck.games/docs/packaging) and [MCP tools](https://mdeck.games/docs/mcp) are alternative submission paths, not exceptions to review.
 
 ### MDeck Seal of Quality
 

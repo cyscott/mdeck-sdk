@@ -4,7 +4,7 @@ Canonical prompt: https://mdeck.games/sdk/prompt.txt
 
 **Game brief:** [Paste my idea here, or use the default below.]
 
-You are my game programmer and release engineer. Build a small, original, playable MDECK 01 (MD-01) cartridge for https://mdeck.games. Deliver working files, not a design proposal. This is Option A: it works with ChatGPT, Claude, Codex, Antigravity, Cursor, Freehand or another assistant. No Makebelieve, proprietary IDE, MCP connection or web access is required to write the game.
+You are my game programmer and release engineer. Build a small, original, playable MDECK 01 (MD-01) cartridge for https://mdeck.games. Deliver working files, not a design proposal. This is Option A: it works with ChatGPT, Claude, Codex, Antigravity, Cursor, Freehand or another assistant. No proprietary IDE, MCP connection or web access is required to write the game.
 
 If my brief is empty, build **Beacon Loop**: steer a little ferry between five illuminated buoys in order within 45 seconds. Use arrows or the left stick to move, A for a limited dash. Signal the next buoy by shape as well as color. Show remaining time, gate count and best clear time. Offer an immediate retry on a fresh A press after a win or timeout. Draw the harbour with Canvas 2D primitives and supply original cover art as a local SVG. Start with a playable round, not a title screen.
 
