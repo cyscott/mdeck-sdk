@@ -30,5 +30,5 @@ Node.js 24+ and npm. Codex: `codex mcp add mdeck -- npx -y @mdeck/mcp` then star
 - `MD01-DOC-02` (by ID) Quickstart & 3 Build Paths · `MD01-DOC-01` (`hardware`) Silicon & Fault Codes · `MD01-TRC-01` (`trc`) 24-Point TRC
 - `MD01-DOC-03` (`hal`) HAL · `MD01-DOC-04` (`graphics`) Graphics/CRT · `MD01-DOC-05` (`engines`) Velocity/Horizon/Stage
 - `MD01-DOC-06` (`input`) MD-PAD 01 · `MD01-DOC-07` (`audio`) SPU Audio · `MD01-DOC-08` (`mcard`) Saves · `MD01-DOC-09` (`multiplayer`) MD-Link · `MD01-DOC-15` (`craft`) Game-Feel & Visual Craft
-- `MD01-DOC-10` (`packaging`) CLI & `.mcart` · `MD01-DOC-14` (`assets`) GLB/Texture Optimizer · `MD01-DOC-11` (`mcp`) MCP Server · `MD01-DOC-13` (`makebelieve`) Studio · `MD01-DOC-12` (`publishing`) Publishing & Safety
+- `MD01-DOC-10` (`packaging`) CLI & `.mcart` · `MD01-DOC-14` (`assets`) GLB/Texture Optimizer · `MD01-DOC-11` (`mcp`) MCP Server · `MD01-DOC-12` (`publishing`) Publishing & Safety
 - Copy-paste prompt: https://mdeck.games/sdk/prompt.txt · Starter ZIP: https://mdeck.games/mdeck-starter.zip · Console: https://mdeck.games/play

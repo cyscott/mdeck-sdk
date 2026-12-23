@@ -128,7 +128,7 @@ For an assistant, use [MCP](https://mdeck.games/docs/mcp) `mdeck_run_cartridge` 
 
 ### Test the room transport
 
-`mdeck run game.mcart` serves the trusted console and a loopback relay together. Create a room, open the invite with `?room=CODE` in another tab and confirm the join. Neither tab needs an internet connection. A watched replacement tears down the old session. For an intentional remote test only, `mdeck run game.mcart --net wss://api.scenedepot.com` scopes rooms to the archive digest. Both players need identical bytes. Do not ship the relay, CLI or preview in the archive.
+`mdeck run game.mcart` serves the trusted console and a loopback relay together. Create a room, open the invite with `?room=CODE` in another tab and confirm the join. Neither tab needs an internet connection. A watched replacement tears down the old session. For an intentional remote test only, `mdeck run game.mcart --net wss://rooms.makebelieve.land` scopes rooms to the archive digest. Both players need identical bytes. Do not ship the relay, CLI or preview in the archive.
 
 ## 4. Snapshot and integrity rules
 
@@ -159,7 +159,7 @@ mdeck publish ./out/harbour-run.mcart
 mdeck games
 ```
 
-`mdeck publish-check` remains a local preflight. Neither it nor a QA request is publication. If your CLI only lists local commands, use Studio for submission. All paths, including [MCP](https://mdeck.games/docs/mcp) and [Makebelieve](https://mdeck.games/docs/makebelieve), require the [MDeck Seal of Quality](https://mdeck.games/docs/publishing#mdeck-seal-of-quality): static TRC and silicon limits, automated headless playtest, then multimodal content safety.
+`mdeck publish-check` remains a local preflight. Neither it nor a QA request is publication. If your CLI only lists local commands, use Studio for submission. All paths, including [MCP](https://mdeck.games/docs/mcp), require the [MDeck Seal of Quality](https://mdeck.games/docs/publishing#mdeck-seal-of-quality): static TRC and silicon limits, automated headless playtest, then multimodal content safety.
 
 ## 6. Fault isolation
 

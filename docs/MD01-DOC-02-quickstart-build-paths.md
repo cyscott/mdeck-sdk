@@ -4,7 +4,7 @@ slug: ""
 section: Getting Started
 order: 1
 title: Quickstart & Three Ways to Build
-summary: Build a playable MD-01 game with a prompt, MCP and CLI, optional Makebelieve Studio, or your own engine.
+summary: Build a playable MD-01 game with a prompt, MCP and CLI, or your own engine.
 ---
 
 ## 1. Choose your starting point
@@ -17,20 +17,20 @@ All three paths use the same [MIT SDK](https://github.com/cyscott/mdeck-sdk), ga
 | --- | --- | --- |
 | A — Paste a Prompt into Any AI | [Copy the starter prompt](https://mdeck.games/sdk/prompt.txt) | Source files for a playable round |
 | B — Connect the MDeck MCP Server & CLI | [Set up local tools](https://mdeck.games/docs/mcp) | An assistant that can read source contracts and validate real files |
-| C — Install Makebelieve | [Open the optional studio guide](https://mdeck.games/docs/makebelieve) | A visual scene and art export for the same cartridge |
+| C — Bring Your Own Engine | [Read the Core HAL](https://mdeck.games/docs/hal) | An adapter that runs your own code in the same cartridge |
 
 ```text
  A: prompt --------+
  B: MCP + CLI -----+-> game factory -> trusted preview -> staged build
- C: visual studio -+                                         |
- raw code ---------+                              inspect + validate
+ C: your engine ---+                                         |
+                                                  inspect + validate
                                                              |
                                                     .mcart -> QA
 ```
 
 ### Option A — Paste a Prompt into Any AI
 
-Paste [AGENT-STARTER-PROMPT.md](https://mdeck.games/sdk/prompt.txt) into ChatGPT, Claude, Codex, Antigravity, Cursor or Freehand. Replace the first line of the brief with your idea. An agent with web access can start at [llms.txt](https://mdeck.games/llms.txt). The full prompt includes the TypeScript contract for assistants without browsing. No Makebelieve, MCP or proprietary IDE is needed.
+Paste [AGENT-STARTER-PROMPT.md](https://mdeck.games/sdk/prompt.txt) into ChatGPT, Claude, Codex, Antigravity, Cursor or Freehand. Replace the first line of the brief with your idea. An agent with web access can start at [llms.txt](https://mdeck.games/llms.txt). The full prompt includes the TypeScript contract for assistants without browsing. No MCP or proprietary IDE is needed.
 
 ```text
 Make a 45-second ferry run. Visit five numbered buoys in order.
@@ -56,11 +56,7 @@ Run npm install and npm run build inside it. Validate game.mcart with
 validate_project and launch it with mdeck_run_cartridge. Keep it local.
 ```
 
-### Option C — Install Makebelieve
-
-[Makebelieve](https://makebelieve.land) is an optional visual studio for AI-assisted art, scene iteration and cartridge export. Bring the exported files through the same [validation steps](https://mdeck.games/docs/packaging). You can move to a code editor at any time.
-
-### Raw Code / Bring Your Own Engine
+### Option C — Bring Your Own Engine
 
 Write Canvas 2D, WebGL 2, Three.js or Pixi code directly, or compile Rust/C++ to WebAssembly. A small TypeScript adapter must implement `MDeckGameInstance` and respect the [Core HAL](https://mdeck.games/docs/hal). Use [Velocity, Horizon or Stage](https://mdeck.games/docs/engines) for components you do not want to implement yourself.
 
