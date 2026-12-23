@@ -42,7 +42,11 @@ try {
   // compiled JS, keeping original contract files as text for read_contract.
   for (const path of ['packages/mcp/bin/mdeck-mcp.mjs', 'packages/mcp/tools.mjs', 'scripts/qa-playtest.mjs',
     ...readdirSync(join(sdk, 'packages/cli')).filter(f => f.endsWith('.mjs')).map(f => 'packages/cli/' + f)]) {
-    write(path, read(path).replace(/from '(?:\.\.\/)+(?:packages\/)?validator\/src\/(index|node)\.ts'/g,
+    // The standalone archive has its manifest at the archive root.
+    const source = path === 'packages/mcp/bin/mdeck-mcp.mjs'
+      ? read(path).replace("from '../package.json'", "from '../../../package.json'")
+      : read(path)
+    write(path, source.replace(/from '(?:\.\.\/)+(?:packages\/)?validator\/src\/(index|node)\.ts'/g,
       (_, entry) => entry === 'index' ? "from '#validator'" : "from '#validator/node'"))
   }
   for (const file of readdirSync(join(sdk, 'docs'))) {
@@ -67,7 +71,7 @@ try {
     const base = 'templates/' + template + '/'
     for (const file of ['index.html', 'game.ts', 'cover.svg', 'cartridge.json']) write(base + file, read(base + file))
     const pkg = json(base + 'package.json')
-    pkg.dependencies['@mdeck/validator'] = version
+    pkg.dependencies['@mdeck/validator'] = json('packages/validator/package.json').version
     mkdirSync(join(stage, base, 'vendor'))
     for (const dep in pkg.dependencies) {
       if (!dep.startsWith('@mdeck/')) continue

@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { once } from 'node:events'
 import assert from 'node:assert/strict'
+import manifest from '../packages/mcp/package.json' with { type: 'json' }
 
 const cwd = await mkdtemp(join(tmpdir(), 'md01-client-'))
-const spec = process.argv[2] || pathToFileURL(resolve('out/mdeck-mcp-0.2.0.tgz')).href
+const spec = process.argv[2] || pathToFileURL(resolve(`out/mdeck-mcp-${manifest.version}.tgz`)).href
 const env = { ...process.env, MDECK_API_TOKEN: '', npm_config_audit: 'false', npm_config_fund: 'false' }
 const child = spawn('npx', ['-y', spec], { cwd, env, stdio: ['pipe', 'pipe', 'inherit'] })
 const exited = once(child, 'exit')
@@ -32,12 +33,22 @@ async function call(name, args, text = false) {
 }
 try {
   const info = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'smoke', version: '1' } })
+  if (!process.argv[2]) assert.equal(info.serverInfo.version, manifest.version)
   console.log(info.serverInfo)
   child.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
   assert.equal((await rpc('tools/list')).tools.length, 19)
   const docs = await call('list_docs', {})
   assert.ok(docs.length >= 16)
-  for (const doc of docs) assert.ok((await call('read_doc', { docId: doc.docId }, true)).length)
+  assert.ok(!docs.some(doc => doc.slug === 'makebelieve'))
+  for (const doc of docs) {
+    const text = await call('read_doc', { docId: doc.docId }, true)
+    assert.ok(text.length)
+    assert.doesNotMatch(text, /api\.scenedepot\.com|\/docs\/makebelieve|MD01-DOC-13/i)
+  }
+  for (const slug of ['multiplayer', 'packaging']) {
+    const text = await call('read_doc', { slug }, true)
+    assert.ok(text.includes('--net wss://rooms.makebelieve.land'), slug)
+  }
   for (const { uri } of (await rpc('resources/list')).resources.filter(r => r.uri.includes('/contracts/')))
     assert.ok((await rpc('resources/read', { uri })).contents[0].text.length)
   console.log('19 tools, manuals and contracts OK')

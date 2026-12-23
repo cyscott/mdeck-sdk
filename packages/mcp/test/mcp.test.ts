@@ -1,4 +1,5 @@
 import test from 'node:test'
+import manifest from '../package.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
@@ -38,7 +39,7 @@ test('MCP stdio negotiates protocol, serves docs and exercises local tools and p
     return raw ? result.content[0].text : JSON.parse(result.content[0].text)
   }
   const init = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
-  assert.equal(init.protocolVersion, '2025-03-26'); assert.equal(init.serverInfo.version, '0.2.0')
+  assert.equal(init.protocolVersion, '2025-03-26'); assert.equal(init.serverInfo.version, manifest.version)
   proc.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
   const tools = (await rpc('tools/list')).tools
   assert.equal(tools.length, 19); assert.ok(tools.every((t: { inputSchema: { type: string } }) => t.inputSchema.type === 'object'))

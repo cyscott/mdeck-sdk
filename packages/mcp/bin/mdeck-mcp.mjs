@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { once } from 'node:events'
 import { tools, callTool, resources, readResource } from '../tools.mjs'
-import { MD01_SDK_VERSION } from '../../validator/src/index.ts'
+import manifest from '../package.json' with { type: 'json' }
 
 const versions = ['2025-03-26', '2024-11-05']
 const failure = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } })
@@ -16,7 +16,7 @@ async function dispatch(request) {
   switch (method) {
     case 'initialize':
       result = { protocolVersion: versions.includes(params.protocolVersion) ? params.protocolVersion : versions[0],
-        serverInfo: { name: 'mdeck-mcp', version: MD01_SDK_VERSION },
+        serverInfo: { name: 'mdeck-mcp', version: manifest.version },
         capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } } }
       break
     case 'ping': result = {}; break

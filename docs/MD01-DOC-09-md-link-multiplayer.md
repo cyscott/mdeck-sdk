@@ -171,7 +171,7 @@ For a faster trusted preview, `mountDevHarness` takes `cartridge: { id, title, s
 mdeck run garden.mcart --net wss://rooms.makebelieve.land
 ```
 
-This explicitly selects a remote service in trusted devkit chrome. It needs internet access and still requires Create or Join. Each tester runs the identical archive and enters the same code. Remote dev tests use the sideload digest namespace, never the published game namespace. Do not put this address in game code. The [MCP runner](https://mdeck.games/docs/mcp) offers loopback only.
+For a remote test, both players run the command above with identical copies of the archive. One player chooses **Create Room** and shares the code. The other enters the code and selects **Join Room**. The relay requires internet access. Remote dev tests use the sideload digest namespace, never the published game namespace. Do not put this address in game code. The [MCP runner](https://mdeck.games/docs/mcp) offers loopback only.
 
 ## 7. Invite and release checks
 
@@ -184,4 +184,4 @@ https://mdeck.games/g/<id>?room=<CODE>
 
 The invite applies only to the matching verified game. The player must confirm **JOIN ROOM** with the displayed code. Cancel, eject or switch games to discard it. For sideloads share the archive separately, not a store link.
 
-**Stage 2 QA runs offline.** The [Seal of Quality](https://mdeck.games/docs/publishing) playtest supplies a disconnected port. Require no lobby, login, welcome or second player. Record solo boot and disposal separately from linked play, reconnect and invalid-input tests in the [TRC](https://mdeck.games/docs/trc). See the [HAL reference](https://mdeck.games/docs/hal), [agent index](/llms.txt) and [starter prompt](/sdk/prompt.txt).
+**Stage 2 QA runs offline.** The [Seal of Quality](https://mdeck.games/docs/publishing) playtest supplies a disconnected port. Require no lobby, login, welcome or second player. Record solo boot and disposal separately from linked play, reconnect and invalid-input tests in the [TRC](https://mdeck.games/docs/trc). See the [HAL reference](https://mdeck.games/docs/hal), [agent index](https://mdeck.games/llms.txt) and [starter prompt](https://mdeck.games/sdk/prompt.txt).
